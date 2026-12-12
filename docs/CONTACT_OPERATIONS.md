@@ -1,6 +1,6 @@
 # Contact API release operations
 
-Live integration verification completed on 10 October 2026. Persistent Upstash was provisioned, Preview and Production variables were configured, and protected preview deployments were tested against real Redis and Resend. Production was not deployed or promoted. Local mocks supplement the live evidence below.
+How the contact API is configured, what it enforces, and how to verify it on a preview deployment.
 
 ## Infrastructure decision
 

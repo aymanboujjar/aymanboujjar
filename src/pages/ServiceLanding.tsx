@@ -78,8 +78,7 @@ export default function ServiceLanding() {
                     <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
                         <TransText {...service.h1} />
                     </h1>
-                    <p
-                        className="service-enter mt-6 text-base leading-relaxed text-white/60 sm:text-lg">
+                    <p className="service-enter mt-6 text-base leading-relaxed text-white/60 sm:text-lg">
                         <TransText {...service.positioning} />
                     </p>
                     <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40">
