@@ -1,6 +1,13 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { createHmac } from "node:crypto";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { isIP } from "node:net";
+
+// Only the parts of the Vercel Node request/response this function uses.
+type VercelRequest = IncomingMessage & { body?: unknown };
+type VercelResponse = ServerResponse & {
+    status(code: number): VercelResponse;
+    json(value: unknown): VercelResponse;
+};
 
 // Redis owns the counters; one atomic EVAL checks both limits before reserving
 // a send attempt. Expirations start with the first accepted attempt per key.
