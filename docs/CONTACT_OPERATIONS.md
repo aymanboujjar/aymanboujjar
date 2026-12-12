@@ -26,7 +26,7 @@ Optional: CONTACT_TO_EMAIL defaults to boujjarr@gmail.com; CONTACT_FROM_EMAIL de
 1. Create a persistent Upstash Redis database in your own account (or through Vercel Marketplace). Choose a region near the function; avoid temporary/demo databases. Keep eviction disabled so counters cannot disappear early. Select a plan with capacity appropriate to production and review billing limits.
 2. Copy its REST URL and standard token into Preview and Production environment scopes. Prefer separate preview/production databases and secrets. If sharing a database, keep distinct namespaces. Never use the production namespace for preview testing.
 3. Generate CONTACT_RATE_LIMIT_SECRET with a password manager or `node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))"`. Store it securely. Do not print it in CI logs. Keep it stable across instances and redeployments; changing it resets per-IP identities.
-4. Set Resend variables as described in README. Restrict the key to the intended sending use where supported; use a verified sender domain. The onboarding sender is limited to permitted test recipients: verify your account's current rules in [Resend's sender guidance](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
+4. Set Resend variables as described in [DEVELOPMENT.md](DEVELOPMENT.md). Restrict the key to the intended sending use where supported; use a verified sender domain. The onboarding sender is limited to permitted test recipients: verify your account's current rules in [Resend's sender guidance](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
 5. After configuration, manually create a preview deployment. Environment changes affect new deployments. The API function maxDuration is 25 seconds; Redis has a 2-second deadline and Resend 15 seconds, inside the client's existing 20-second deadline under normal conditions.
 6. Keep the origin behind Vercel ingress. The API uses x-vercel-forwarded-for, falling back to Vercel's x-forwarded-for; malformed or missing identity fails closed. Outside Vercel, only socket.remoteAddress is used. Do not put an untrusted proxy in front or run this API on another platform without revisiting identity handling. See [Vercel request headers](https://vercel.com/docs/headers/request-headers).
 
@@ -64,39 +64,3 @@ Useful request shape for a controlled preview test (replace the address with you
 Run npm run lint, npm run check:api, npm run test:contact, npm run build, then npm run check:seo. Contact tests mock the shared Redis transport and Resend; they verify handler behavior across independent imports, validation, privacy of keys, headers, expiry, fail-closed cases and send suppression. They do not execute Lua against live Redis or prove actual email receipt.
 
 As checked on 10 October 2026, [Upstash Redis pricing](https://upstash.com/pricing/redis) lists a free tier with 500K monthly commands and pay-as-you-go at $0.20 per 100K commands; production SLA/HA may require paid options. The provisioned free-plan dashboard confirms 500K monthly commands, 10GB bandwidth, and approximately 250MB storage. Lua issues multiple internal Redis commands per attempt; budget using provider-reported usage rather than assuming one HTTP call equals one billed command. Inactivity and availability limitations still apply. [Resend pricing](https://resend.com/pricing) and your Vercel plan also impose quotas/costs. No paid plan was purchased or payment method added.
-
-## Completed live evidence
-
-Final protected preview: https://aymanboujjar-3ywtyl859-aymanboujjars-projects.vercel.app . Deployment protection remained enabled. Production deployment `dpl_C4B8WNbqkdqkYUK7Rvtdbt5F5H7L` was unchanged by this work.
-
-| Check (10 October, UTC) | Observed result |
-| --- | --- |
-| Five valid inquiries, including across a redeployment, 22:27–22:31 | 200; persistent Redis IP/global counters reached five; real deliveries |
-| Sixth inquiry in that IP window, 22:31:16 | 429, safe JSON, Retry-After 358; no Resend event at that time |
-| Invalid Redis token fixture, 22:32:02 | 503, Retry-After 60; no Resend event |
-| Missing secret fixture, 22:34:26 | 503, Retry-After 60; no Resend event |
-| Preview global counter temporarily seeded to 30, 22:34:33 | 429, Retry-After 3161; no send; original counter and TTL restored |
-| CRLF email / NUL subject, 22:42 | 400; honeypot returned simulated success |
-| Final browser inquiry, 22:45:43 | Visible success; real Gmail inbox receipt with mobile service and all inquiry fields |
-
-Fault fixtures were separate preview deployments with deployment-only overrides; saved variables were not removed or replaced. No production counters were manipulated. A later network request acquired a distinct IP bucket and was correctly accepted; the original exhausted bucket remained at five. This illustrates the documented IP-rotation limitation. Redis expirations were observed, followed by a successful final browser inquiry in a fresh window.
-
-Seven controlled QA inquiries were delivered in total. Gmail MIME inspection verified Reply-To matches the submitted visitor address, and name, email, subject, service, organization, timeline, budget, and multiline message are present in both text and HTML. French/Arabic characters survived and literal HTML was escaped. SPF, DKIM, and DMARC passed. The tested sender remains `onboarding@resend.dev`, delivering to the configured account-owned recipient; a branded sender/domain was not configured. No reply email was sent.
-
-Browser verification covered all three direct service query values, invalid service fallback, French validation and first-invalid keyboard focus, language switching with retained inquiry data, and successful submission. A hydration issue with direct-query service preselection was fixed without changing the design. Vercel build/output are explicitly set to `npm run build` / `dist`; direct Node development types fix API compilation in remote builds.
-
-Final recommendation: **GO for the reviewed release**, with explicit user-controlled production deployment. The core release gates have live evidence. After deployment, manually smoke-test the production contact route and inspect receipt/Reply-To; environment changes only apply to new deployments. Monitor Redis quotas and 429/503/provider failures. Real iOS/Android and screen-reader review remain advisable. Thirty genuine clients exhausting the global quota were not exercised: the global boundary was verified using a temporary live Redis fixture and regression tests. This limitation is recorded rather than represented as a 30-email load test.
-
-## Files and completed local checks
-
-| Files changed in this release-hardening pass | Purpose |
-| --- | --- |
-| api/contact.ts | Atomic Redis limiter, hashed identities, fail-closed behavior, input hardening and safe logs |
-| src/lib/contactApi.ts | English/French throttling feedback |
-| src/components/ServiceOffers.tsx; src/pages/Services.tsx; src/pages/home/studio.css | Correct heading levels with unchanged card typography |
-| vercel.json | Explicit function duration envelope |
-| .env.example; .gitignore | Placeholder configuration and tracked example; real secrets remain ignored |
-| package.json; scripts/contact.test.mjs | Repeatable API type check and 11 passing regression tests |
-| README.md; CONTACT_OPERATIONS.md; CONVERSION_REVIEW.md | Setup, costs/limitations, validation and live release gates |
-
-Completed: lint; application TypeScript via build; strict API TypeScript; all 11 contact tests; production build; SEO validation across 21 pages and 532 local links; diff whitespace check; secret-pattern scan with no matches. Browser review confirmed H2 card headings, 25px/400 typography, 30px line height, and zero heading margin. The pre-existing conversion changes remain in the working tree; no unrelated feature or redesign was added in this pass.
