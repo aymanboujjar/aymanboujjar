@@ -779,6 +779,7 @@ export const proProjects: Project[] = [
                 fr: "Travaillé avec Inertia et Tailwind sur une fenêtre de livraison courte (environ 2 semaines)."
             }
         ],
+        website: '', // herdayforher.ma: certificate expired in April 2026
         desc: {
             en: "Website for Her Day For Her — a leadership initiative by the Fondation Marocaine de l’Étudiant (FME) empowering young Moroccan women scholars through mentorship, soft skills training, and career guidance.",
             fr: "Site pour Her Day For Her — une initiative de leadership de la Fondation Marocaine de l’Étudiant (FME) pour autonomiser les jeunes étudiantes marocaines via mentorat, soft skills et orientation professionnelle."
