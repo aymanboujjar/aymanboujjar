@@ -1,7 +1,7 @@
 import jadara from "../assets/images/trusted/jadaralogo.png";
-import lionsgeek from "../assets/images/trusted/lionsgeeklogo.png";
-import casamemoire from "../assets/images/trusted/casamemorelogo.png";
-import ateliera1 from "../assets/images/trusted/atliera1.png";
+import lionsgeek from "../assets/images/trusted/lionsgeeklogo.webp";
+import casamemoire from "../assets/images/trusted/casamemorelogo.webp";
+import ateliera1 from "../assets/images/trusted/atliera1.webp";
 import twoM from "../assets/images/trusted/2mlogo.png";
 import israr from "../assets/images/trusted/israrlogo.png";
 

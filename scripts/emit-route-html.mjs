@@ -34,16 +34,6 @@ function buildHead(html, page, seo) {
   return next
 }
 
-function revealInitialContent(html) {
-  // Framer Motion starts some elements transparent. Prerendered pages must also
-  // be fully readable with JavaScript disabled; the client keeps its animations.
-  return html.replace(/style="([^"]*)"/g, (whole, value) => {
-    if (!/(^|;)opacity:0(?:;|$)/.test(value)) return whole
-    const styles = value.split(';').filter(rule => !/^(opacity|transform|filter):/.test(rule))
-    return styles.filter(Boolean).length ? `style="${styles.join(';')}"` : ''
-  })
-}
-
 async function main() {
   const baseHtml = await fs.readFile(path.join(dist,'index.html'),'utf8')
   const manifest = JSON.parse(await fs.readFile(path.join(dist,'.vite','manifest.json'),'utf8'))
@@ -67,7 +57,7 @@ async function main() {
     ]
     const written = []
     for (const page of pages) {
-      let html = buildHead(baseHtml,page,seo).replace('<!--app-html-->', () => revealInitialContent(renderPage(page.path)))
+      let html = buildHead(baseHtml,page,seo).replace('<!--app-html-->', () => renderPage(page.path))
       for (const [source, built] of assetMap) html = html.split(source).join(built)
       if (html.includes('/src/assets/')) throw new Error(`Unresolved production asset in ${page.path}`)
       if (html.includes('<!--app-html-->') || !/<h1\b/.test(html)) throw new Error(`Missing prerendered content for ${page.path}`)

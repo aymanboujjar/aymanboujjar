@@ -5,3 +5,5 @@
 .portfolio-shell [class*="shadow-[0_0"]{box-shadow:none}
 .portfolio-shell [class*="border-alpha"]{border-color:#d4ed913b}
 .portfolio-shell main>div:not(.studio-home){max-width:1600px;margin-inline:auto}
+.service-enter{animation:screen-enter .4s ease-out}
+@media(prefers-reduced-motion:reduce){.service-enter{animation:none}}

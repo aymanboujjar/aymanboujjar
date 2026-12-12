@@ -1,4 +1,4 @@
-@font-face{font-family:Studio;src:url('../../assets/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Studio;src:url('../../assets/fonts/Montserrat-VariableFont_wght.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{--studio-bg:#171916;--studio-paper:#efeee6;--studio-muted:#a5a79b;--studio-accent:#d4ed91;--studio-line:#ffffff1c}
 html{scroll-padding-top:110px;background:var(--studio-bg)}
 body{margin:0}

@@ -5,26 +5,26 @@ import tilila4 from "../assets/images/projects/tilila/tilila4.png";
 
 import mylionsgeekPreview from "../assets/images/projects/mylionsgeek/mylionsgeek1.png";
 import mylionsgeek2 from "../assets/images/projects/mylionsgeek/mylionsgeek2.jpg";
-import mylionsgeek3 from "../assets/images/projects/mylionsgeek/mylionsgeek3.png";
+import mylionsgeek3 from "../assets/images/projects/mylionsgeek/mylionsgeek3.webp";
 import mylionsgeek4 from "../assets/images/projects/mylionsgeek/mylionsgeek4.jpg";
 import mylionsgeek5 from "../assets/images/projects/mylionsgeek/mylionsgeek5.png";
-import mylionsgeek6 from "../assets/images/projects/mylionsgeek/mylionsgeek6.png";
+import mylionsgeek6 from "../assets/images/projects/mylionsgeek/mylionsgeek6.webp";
 
-import lionsgeekPreview from "../assets/images/projects/lionsgeek/lionsgeek1.png";
-import lionsgeek2 from "../assets/images/projects/lionsgeek/lionsgeek2.png";
-import lionsgeek3 from "../assets/images/projects/lionsgeek/lionsgeek3.png";
-import lionsgeek4 from "../assets/images/projects/lionsgeek/lionsgeek4.png";
-import lionsgeek5 from "../assets/images/projects/lionsgeek/lionsgeek5.png";
+import lionsgeekPreview from "../assets/images/projects/lionsgeek/lionsgeek1.webp";
+import lionsgeek2 from "../assets/images/projects/lionsgeek/lionsgeek2.webp";
+import lionsgeek3 from "../assets/images/projects/lionsgeek/lionsgeek3.webp";
+import lionsgeek4 from "../assets/images/projects/lionsgeek/lionsgeek4.webp";
+import lionsgeek5 from "../assets/images/projects/lionsgeek/lionsgeek5.webp";
 import lionsgeek6 from "../assets/images/projects/lionsgeek/lionsgeek6.jpg";
 
-import lgmobilePreview from "../assets/images/projects/lionsgeek-mobile/lgmobile1.png";
-import lgmobile2 from "../assets/images/projects/lionsgeek-mobile/lgmobile2.png";
-import lgmobile3 from "../assets/images/projects/lionsgeek-mobile/lgmobile3.png";
-import lgmobile4 from "../assets/images/projects/lionsgeek-mobile/lgmobile4.png";
-import lgmobile5 from "../assets/images/projects/lionsgeek-mobile/lgmobile5.png";
+import lgmobilePreview from "../assets/images/projects/lionsgeek-mobile/lgmobile1.webp";
+import lgmobile2 from "../assets/images/projects/lionsgeek-mobile/lgmobile2.webp";
+import lgmobile3 from "../assets/images/projects/lionsgeek-mobile/lgmobile3.webp";
+import lgmobile4 from "../assets/images/projects/lionsgeek-mobile/lgmobile4.webp";
+import lgmobile5 from "../assets/images/projects/lionsgeek-mobile/lgmobile5.webp";
 
-import israrPreview from "../assets/images/projects/israr/israr1.png";
-import israr2 from "../assets/images/projects/israr/israr2.png";
+import israrPreview from "../assets/images/projects/israr/israr1.webp";
+import israr2 from "../assets/images/projects/israr/israr2.webp";
 import israr3 from "../assets/images/projects/israr/israr3.jpg";
 
 import lionsPreview from "../assets/images/projects/a1atelier/atelier2.jpg";
@@ -32,38 +32,38 @@ import lions1 from "../assets/images/projects/a1atelier/atelier2.jpg";
 import lions2 from "../assets/images/projects/a1atelier/atelier3.jpg";
 import lions3 from "../assets/images/projects/a1atelier/atelier4.jpg";
 
-import casaPreview from "../assets/images/projects/casatourat/casa1.png"
+import casaPreview from "../assets/images/projects/casatourat/casa1.webp"
 import casa2 from "../assets/images/projects/casatourat/casa2.png";
-import casa3 from "../assets/images/projects/casatourat/casa3.png";
+import casa3 from "../assets/images/projects/casatourat/casa3.webp";
 import casa4 from "../assets/images/projects/casatourat/casa4.jpg";
-import casa5 from "../assets/images/projects/casatourat/casa5.png";
+import casa5 from "../assets/images/projects/casatourat/casa5.webp";
 
-import africaPreview from "../assets/images/projects/yesafrica/africa1.png"
+import africaPreview from "../assets/images/projects/yesafrica/africa1.webp"
 import africa2 from "../assets/images/projects/yesafrica/africa2.jpg";
 import africa3 from "../assets/images/projects/yesafrica/africa3.png";
-import africa4 from "../assets/images/projects/yesafrica/africa4.png";
+import africa4 from "../assets/images/projects/yesafrica/africa4.webp";
 
 import herPreview from "../assets/images/projects/herday/her1.jpg";
-import her2 from "../assets/images/projects/herday/her2.png";
+import her2 from "../assets/images/projects/herday/her2.webp";
 import her3 from "../assets/images/projects/herday/her3.png";
 
 import moocPreview from "../assets/images/projects/mooc/mooc1.jpg";
-import mooc2 from "../assets/images/projects/mooc/mooc2.png";
+import mooc2 from "../assets/images/projects/mooc/mooc2.webp";
 import mooc3 from "../assets/images/projects/mooc/mooc3.png";
 import mooc4 from "../assets/images/projects/mooc/mooc4.jpg";
 import mooc5 from "../assets/images/projects/mooc/mooc5.png";
 
-import yesmobilePreview from "../assets/images/projects/yesmobile/yesmobile1.png";
-import yesmobile2 from "../assets/images/projects/yesmobile/yesmobile2.png";
-import yesmobile3 from "../assets/images/projects/yesmobile/yesmobile3.png";
-import yesmobile4 from "../assets/images/projects/yesmobile/yesmobile4.png";
-import yesmobile5 from "../assets/images/projects/yesmobile/yesmobile5.png";
+import yesmobilePreview from "../assets/images/projects/yesmobile/yesmobile1.webp";
+import yesmobile2 from "../assets/images/projects/yesmobile/yesmobile2.webp";
+import yesmobile3 from "../assets/images/projects/yesmobile/yesmobile3.webp";
+import yesmobile4 from "../assets/images/projects/yesmobile/yesmobile4.webp";
+import yesmobile5 from "../assets/images/projects/yesmobile/yesmobile5.webp";
 
 
 import sonoticPreview from "../assets/images/projects/sonotic/sonotic1.jpg";
 import sonotic1 from "../assets/images/projects/sonotic/sonotic1.jpg";
 import sonotic2 from "../assets/images/projects/sonotic/sonotic4.jpg";
-import sonotic3 from "../assets/images/projects/sonotic/sonotic3.png";
+import sonotic3 from "../assets/images/projects/sonotic/sonotic3.webp";
 
 import adaPreview from "../assets/images/projects/ada-lovelace/ada1.jpg";
 import ada2 from "../assets/images/projects/ada-lovelace/ada2.jpg";

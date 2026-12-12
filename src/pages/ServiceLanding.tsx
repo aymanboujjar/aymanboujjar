@@ -1,5 +1,4 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { motion } from "framer-motion";
 import Seo from "../components/Seo";
 import { TransText } from "../components/TransText";
 import { getServiceLanding } from "../constants/serviceLandings";
@@ -79,13 +78,10 @@ export default function ServiceLanding() {
                     <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
                         <TransText {...service.h1} />
                     </h1>
-                    <motion.p
-                        className="mt-6 text-base leading-relaxed text-white/60 sm:text-lg"
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                    >
+                    <p
+                        className="service-enter mt-6 text-base leading-relaxed text-white/60 sm:text-lg">
                         <TransText {...service.positioning} />
-                    </motion.p>
+                    </p>
                     <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40">
                         <TransText
                             en="Casablanca, Morocco · Worldwide remote"
@@ -202,12 +198,7 @@ export default function ServiceLanding() {
                     </p>
                 </section>
 
-                <motion.div
-                    className="mt-14 border border-alpha/35 bg-alpha/10 p-6 text-center sm:p-10"
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                >
+                <div className="mt-14 border border-alpha/35 bg-alpha/10 p-6 text-center sm:p-10">
                     <h2 className="text-2xl font-semibold text-white sm:text-3xl">
                         <TransText
                             en="Want to discuss a project?"
@@ -234,7 +225,7 @@ export default function ServiceLanding() {
                             <TransText en="All projects" fr="Tous les projets" />
                         </Link>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </div>
     );
