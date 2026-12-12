@@ -1,7 +1,7 @@
 import { proProjects } from './projects'
 
 // Portfolio owner's selected lead projects, in presentation order.
-export const featuredProjects = ['MyLionsGeek', 'Tilila', 'LionsGeek Mobile']
+export const featuredProjects = ['MyLionsGeek', 'Tilila', 'LionsGeek Mobile', 'SONOTIC']
   .map(name => proProjects.find(project => project.name === name))
   .filter((project): project is Project => Boolean(project))
 
@@ -27,6 +27,10 @@ export const projectBriefs: Record<string, {
     audience: { en: 'The LionsGeek community on iOS and Android.', fr: 'La communauté LionsGeek sur iOS et Android.' },
     contribution: { en: 'Community feed, messaging, booking calendars, event check-in, and app-store delivery with the LionsGeek team.', fr: 'Fil communautaire, messagerie, calendriers de réservation, check-in événements et publication sur les stores avec l’équipe LionsGeek.' },
   },
+  SONOTIC: {
+    audience: { en: 'Businesses looking for SONOTIC’s industrial and food-grade pipes.', fr: 'Les entreprises à la recherche des tuyaux industriels et alimentaires de SONOTIC.' },
+    contribution: { en: 'The whole static website, built on my own with React, Vite, and Tailwind CSS: responsive product catalog and inquiry forms.', fr: 'L’ensemble du site statique, réalisé seul avec React, Vite et Tailwind CSS : catalogue produits responsive et formulaires de demande.' },
+  },
 }
 
 export const projectFit: Record<string, { en: string; fr: string }> = {
@@ -41,5 +45,9 @@ export const projectFit: Record<string, { en: string; fr: string }> = {
   'LionsGeek Mobile': {
     en: 'Want to bring your community or existing web product to iOS and Android? Let’s explore the mobile experience and API integration.',
     fr: 'Votre communauté ou produit web sur iOS et Android ? Parlons de l’expérience mobile et de l’intégration de vos API.',
+  },
+  SONOTIC: {
+    en: 'Need a clear company website or product catalog? Let’s talk about what your visitors should find.',
+    fr: 'Besoin d’un site d’entreprise ou d’un catalogue produits clair ? Parlons de ce que vos visiteurs doivent y trouver.',
   },
 }
