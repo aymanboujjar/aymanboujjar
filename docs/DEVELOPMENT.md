@@ -5,7 +5,7 @@
 - Run `npm ci` to install dependencies.
 - Run `npm run dev` for the local React app.
 - Run `npm run build` for production. The post-build step renders 21 pages from the same React components used by the browser, including the homepage, services, profile, and case studies.
-- Run `npm run test:contact` for mocked API regressions and `npm run check:api` for the server TypeScript check (uses Node types already installed with Vercel).
+- Run `npm run test:contact` for mocked API regressions and `npm run check:api` for the server TypeScript check.
 - Run `npm run check:seo` after a build to verify static content, titles, descriptions, canonical URLs, entity graphs, the sitemap, redirects, and local links.
 - Run `npm run preview` to inspect the production output.
 
