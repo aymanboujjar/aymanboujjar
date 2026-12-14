@@ -21,6 +21,15 @@ for (const url of urls) {
   assert.equal((html.match(/<h1\b/g)||[]).length,1,`Expected one visible H1 on ${url.pathname}`)
   assert(!/seo-shell|<!--app-html-->/.test(html),`Missing readable prerendered content on ${url.pathname}`)
   assert(!/(?:[;" ])opacity:0(?:;|")/.test(html),`Content hidden by initial animation on ${url.pathname}`)
+  const french = /^\/fr(\/|$)/.test(url.pathname)
+  assert(html.includes(`<html lang="${french ? 'fr' : 'en'}">`),`Wrong document language on ${url.pathname}`)
+  const alternates=Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(match=>[match[1],new URL(match[2]).pathname]))
+  assert.equal(alternates[french ? 'fr' : 'en'],url.pathname,`Missing self hreflang on ${url.pathname}`)
+  assert(routePaths.has(alternates.en) && routePaths.has(alternates.fr) && alternates['x-default']===alternates.en,`Broken hreflang on ${url.pathname}`)
+  if (french) for (const [tag,href] of html.matchAll(/<a\b[^>]*?href="(\/[^"]*)"[^>]*>/g)) {
+    if (/hreflang="en"/i.test(tag) || /^\/(assets|api)\/|\.pdf/.test(href)) continue
+    assert(/^\/fr([/?#]|$)/.test(href),`French page ${url.pathname} links to English ${href}`)
+  }
   const title=html.match(/<title>([^<]+)<\/title>/)?.[1]
   assert(title && !titles.has(title),`Missing or duplicate title on ${url.pathname}`)
   titles.add(title)
@@ -54,6 +63,8 @@ for (const url of urls) {
 }
 const home=await fs.readFile(path.join(dist,'index.html'),'utf8')
 assert(home.includes('What can you help me build?') && home.includes('React Native'),'Homepage FAQ and specialties must be crawlable')
+const frenchHome=await fs.readFile(path.join(dist,'fr','index.html'),'utf8')
+assert(frenchHome.includes('Que pouvez-vous m’aider à créer ?'),'French homepage FAQ must be crawlable')
 const contact=await fs.readFile(path.join(dist,'contact','index.html'),'utf8')
 assert(/<form[^>]+method="post"/.test(contact) && contact.includes('<noscript>'),'Contact form must provide a safe no-JavaScript fallback')
 const redirects=JSON.parse(await fs.readFile(path.join(root,'vercel.json'),'utf8')).redirects

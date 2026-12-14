@@ -43,7 +43,7 @@ export default function ServiceLanding() {
                 className="pointer-events-none absolute right-[6%] top-[20%] h-[360px] w-[360px] rounded-full bg-alpha/[0.07] blur-3xl"
             />
 
-            <div className="relative px-4 sm:px-6 lg:px-16">
+            <div className="relative studio-container">
                 <nav
                     aria-label="Breadcrumb"
                     className="mb-8 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40"

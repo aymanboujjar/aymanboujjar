@@ -48,16 +48,25 @@ async function main() {
     const catalog = await server.ssrLoadModule('/src/constants/projects.tsx')
     const landings = await server.ssrLoadModule('/src/constants/serviceLandings.ts')
     const {renderPage} = await server.ssrLoadModule('/src/entry-server.tsx')
+    const {localizeSeo, alternatesFor} = await server.ssrLoadModule('/src/constants/seoFr.ts')
     const projects = [catalog.awardProject,...catalog.proProjects,...catalog.persoProjects]
-    const pages = [
+    const englishPages = [
       {path:'/',title:seo.DEFAULT_TITLE,description:seo.DEFAULT_DESCRIPTION,type:'profile',jsonLd:seo.buildPersonGraph()},
       ...seo.STATIC_PAGE_SEO.map(page => page.path === '/projects' ? {...page,jsonLd:seo.buildProjectsPageJsonLd([catalog.awardProject,...catalog.proProjects])} : page),
       ...landings.serviceLandings.map(seo.serviceLandingPageSeo),
       ...projects.map(seo.projectPageSeo),
     ]
     const written = []
-    for (const page of pages) {
+    const pages = []
+    for (const language of ['en','fr']) for (const source of englishPages) {
+      // The homepage graph carries the FAQ, which has its own French text.
+      const base = source.path === '/' ? {...source,jsonLd:seo.buildPersonGraph(language)} : source
+      const page = localizeSeo(base,language)
+      pages.push(page)
       let html = buildHead(baseHtml,page,seo).replace('<!--app-html-->', () => renderPage(page.path))
+        .replace('<html lang="en">', `<html lang="${language}">`)
+        .replace('</head>', `${alternatesFor(source.path).map(([hreflang,href]) => `<link rel="alternate" hreflang="${hreflang}" href="${href}" />`).join('\n')}\n</head>`)
+      if (language === 'fr') html = meta(meta(html,'property','og:locale','fr_FR'),'property','og:locale:alternate','en_US')
       for (const [source, built] of assetMap) html = html.split(source).join(built)
       if (html.includes('/src/assets/')) throw new Error(`Unresolved production asset in ${page.path}`)
       if (html.includes('<!--app-html-->') || !/<h1\b/.test(html)) throw new Error(`Missing prerendered content for ${page.path}`)

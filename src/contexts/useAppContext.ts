@@ -4,7 +4,6 @@ export type Theme = 'light' | 'dark'
 export interface AppContextType {
   selectedLanguage: Language
   theme: Theme
-  toggleLanguage: () => void
   toggleTheme: () => void
   isDark: boolean
 }

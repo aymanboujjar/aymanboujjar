@@ -4,12 +4,12 @@
 
 - Run `npm ci` to install dependencies.
 - Run `npm run dev` for the local React app.
-- Run `npm run build` for production. The post-build step renders 21 pages from the same React components used by the browser, including the homepage, services, profile, and case studies.
+- Run `npm run build` for production. The post-build step renders 21 pages in both languages (42 files) from the same React components used by the browser, including the homepage, services, profile, and case studies.
 - Run `npm run test:contact` for mocked API regressions and `npm run check:api` for the server TypeScript check.
 - Run `npm run check:seo` after a build to verify static content, titles, descriptions, canonical URLs, entity graphs, the sitemap, redirects, and local links.
 - Run `npm run preview` to inspect the production output.
 
-The sitemap is generated from the prerender route catalog, so it stays aligned with the files deployed. The JSON-LD graph identifies Ayman, the website, and the current page; team contributions remain distinct from sole authorship. The homepage FAQ is visible to visitors and included in the static HTML. The English/French toggle updates the document language; both languages currently share one canonical URL, so no separate language URLs or hreflang claims are published.
+The sitemap is generated from the prerender route catalog, so it stays aligned with the files deployed. The JSON-LD graph identifies Ayman, the website, and the current page; team contributions remain distinct from sole authorship. The homepage FAQ is visible to visitors and included in the static HTML. English is served at `/` and French under `/fr`; the URL is the only source of the language, and the switch in the header links to the same page in the other one. Each version is prerendered with its own title, description, canonical and `hreflang` links. French titles and descriptions live in `src/constants/seoFr.ts`. Visitors are never redirected automatically.
 
 Retired article URLs and legacy numeric project URLs have permanent redirects in `vercel.json`. The journal is no longer part of the site. Portraits are not displayed or declared in the Person schema; social cards use a typographic image.
 

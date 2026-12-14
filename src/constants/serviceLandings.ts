@@ -34,8 +34,8 @@ export const serviceLandings: ServiceLanding[] = [
             fr: "Développeur Full-Stack à Casablanca, Maroc",
         },
         positioning: {
-            en: "Ayman Boujjar builds production web applications end-to-end — Laravel on the backend, React on the frontend, with APIs and database-driven workflows where the product needs them.",
-            fr: "Ayman Boujjar construit des applications web en production de bout en bout — Laravel côté backend, React côté frontend, avec APIs et flux pilotés par base de données quand le produit l’exige.",
+            en: "I build production web applications end-to-end — Laravel on the backend, React on the frontend, with APIs and database-driven workflows where the product needs them.",
+            fr: "Je construis des applications web en production de bout en bout — Laravel côté backend, React côté frontend, avec APIs et flux pilotés par base de données quand le produit l’exige.",
         },
         overview: {
             en: "A useful web application connects a clear interface to the right data and workflows. I work on public websites, member platforms, bookings, and internal tools, with experience contributing to products such as MyLionsGeek and Tilila alongside the LionsGeek team.",
@@ -68,7 +68,7 @@ export const serviceLandings: ServiceLanding[] = [
             fr: "Équipes et organisations qui ont besoin d’un développeur full-stack à Casablanca, Maroc — ou en remote mondial — pour des applications web Laravel/React ancrées dans des projets livrés.",
         },
         techs: ["Laravel", "React", "Inertia", "TypeScript", "Tailwind"],
-        projectIds: [10, 9, 3],
+        projectIds: [9, 10, 3],
         title: "Full-Stack Development in Casablanca — Ayman Boujjar",
         description:
             "Ayman Boujjar builds production web applications with Laravel, React and modern frontend technologies from Casablanca, Morocco.",
@@ -85,8 +85,8 @@ export const serviceLandings: ServiceLanding[] = [
             fr: "Développeur Laravel à Casablanca, Maroc",
         },
         positioning: {
-            en: "Ayman Boujjar develops Laravel applications and backend systems — often paired with React and Inertia — for community platforms, institutional sites, and program tools.",
-            fr: "Ayman Boujjar développe des applications Laravel et des systèmes backend — souvent associés à React et Inertia — pour plateformes communautaires, sites institutionnels et outils de programmes.",
+            en: "I develop Laravel applications and backend systems — often paired with React and Inertia — for community platforms, institutional sites, and program tools.",
+            fr: "Je développe des applications Laravel et des systèmes backend — souvent associés à React et Inertia — pour plateformes communautaires, sites institutionnels et outils de programmes.",
         },
         overview: {
             en: "Your backend gives the product its structure: data, access, business rules, and the APIs that connect everything. My Laravel work includes community platforms, reservations, messaging, and the systems behind web and mobile interfaces.",
@@ -119,7 +119,7 @@ export const serviceLandings: ServiceLanding[] = [
             fr: "Product owners et équipes qui cherchent un développeur Laravel à Casablanca ou au Maroc (aussi disponible en remote mondial) pour des livraisons Laravel backend ou full-stack.",
         },
         techs: ["Laravel", "PHP", "Inertia", "React", "MySQL"],
-        projectIds: [10, 9, 3],
+        projectIds: [9, 10, 3],
         title: "Laravel Development in Casablanca — Ayman Boujjar",
         description:
             "Ayman Boujjar develops Laravel applications and backend systems, combining Laravel with React and modern web technologies.",
@@ -136,8 +136,8 @@ export const serviceLandings: ServiceLanding[] = [
             fr: "Développeur d’apps mobiles React Native & Expo au Maroc",
         },
         positioning: {
-            en: "Ayman Boujjar builds cross-platform mobile applications with React Native and Expo for iOS and Android — companion apps and community clients backed by production web stacks.",
-            fr: "Ayman Boujjar construit des applications mobiles multiplateformes avec React Native et Expo pour iOS et Android — apps compagnons et clients communautaires appuyés sur des stacks web en production.",
+            en: "I build cross-platform mobile applications with React Native and Expo for iOS and Android — companion apps and community clients backed by production web stacks.",
+            fr: "Je construis des applications mobiles multiplateformes avec React Native et Expo pour iOS et Android — apps compagnons et clients communautaires appuyés sur des stacks web en production.",
         },
         overview: {
             en: "A mobile app should make the important tasks easy on a small screen. I build React Native and Expo interfaces and connect them to existing backends. My team contributions include LionsGeek Mobile, YES Mobile, and Casatourat, with community, event, and cultural heritage experiences.",

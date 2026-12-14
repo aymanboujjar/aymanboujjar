@@ -8,6 +8,8 @@ import {
     enrichPageJsonLd,
     type PageSeo,
 } from "../constants/seo";
+import { alternatesFor, localizeSeo } from "../constants/seoFr";
+import { useAppContext } from "../contexts/useAppContext";
 
 const JSON_LD_ID = "page-json-ld";
 
@@ -83,13 +85,18 @@ function upsertJsonLd(data?: PageSeo["jsonLd"]) {
  * non-home routes replace it via jsonLd (and emit-route-html for static shells).
  */
 export default function Seo({
-    title = DEFAULT_TITLE,
-    description = DEFAULT_DESCRIPTION,
-    path = "/",
+    title: englishTitle = DEFAULT_TITLE,
+    description: englishDescription = DEFAULT_DESCRIPTION,
+    path: basePath = "/",
     type = "website",
     robots = "index, follow, max-image-preview:large",
-    jsonLd,
+    jsonLd: englishJsonLd,
 }: Partial<PageSeo>) {
+    const { selectedLanguage: language } = useAppContext();
+    const { title, description, path, jsonLd } = localizeSeo(
+        { title: englishTitle, description: englishDescription, path: basePath, jsonLd: englishJsonLd },
+        language
+    );
     const jsonLdSerialized = useMemo(
         () => (jsonLd ? JSON.stringify(enrichPageJsonLd(jsonLd)) : null),
         [jsonLd]
@@ -101,6 +108,18 @@ export default function Seo({
 
         upsertMeta("name", "description", description);
         upsertLink("canonical", url);
+        document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(node => node.remove());
+        if (!robots.includes("noindex")) {
+            for (const [hrefLang, href] of alternatesFor(basePath)) {
+                const link = document.createElement("link");
+                link.rel = "alternate";
+                link.hreflang = hrefLang;
+                link.href = href;
+                document.head.appendChild(link);
+            }
+        }
+        upsertMeta("property", "og:locale", language === "fr" ? "fr_FR" : "en_US");
+        upsertMeta("property", "og:locale:alternate", language === "fr" ? "en_US" : "fr_FR");
 
         if (robots) {
             upsertMeta("name", "robots", robots);
@@ -127,7 +146,7 @@ export default function Seo({
         upsertMeta("name", "twitter:image:alt", "Ayman Boujjar — full-stack and mobile development");
 
         upsertJsonLd(jsonLdSerialized ? JSON.parse(jsonLdSerialized) : undefined);
-    }, [title, description, path, type, robots, jsonLdSerialized]);
+    }, [title, description, path, type, robots, jsonLdSerialized, basePath, language]);
 
     return null;
 }

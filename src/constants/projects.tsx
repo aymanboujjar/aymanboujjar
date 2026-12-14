@@ -28,11 +28,10 @@ import israr2 from "../assets/images/projects/israr/israr2.webp";
 import israr3 from "../assets/images/projects/israr/israr3.jpg";
 
 import lionsPreview from "../assets/images/projects/a1atelier/atelier2.jpg";
-import lions1 from "../assets/images/projects/a1atelier/atelier2.jpg";
 import lions2 from "../assets/images/projects/a1atelier/atelier3.jpg";
 import lions3 from "../assets/images/projects/a1atelier/atelier4.jpg";
 
-import casaPreview from "../assets/images/projects/casatourat/casa1.webp"
+import casaPreview from "../assets/images/projects/casatourat/casa1-frame.webp"
 import casa2 from "../assets/images/projects/casatourat/casa2.png";
 import casa3 from "../assets/images/projects/casatourat/casa3.webp";
 import casa4 from "../assets/images/projects/casatourat/casa4.jpg";
@@ -53,15 +52,14 @@ import mooc3 from "../assets/images/projects/mooc/mooc3.png";
 import mooc4 from "../assets/images/projects/mooc/mooc4.jpg";
 import mooc5 from "../assets/images/projects/mooc/mooc5.png";
 
-import yesmobilePreview from "../assets/images/projects/yesmobile/yesmobile1.webp";
-import yesmobile2 from "../assets/images/projects/yesmobile/yesmobile2.webp";
-import yesmobile3 from "../assets/images/projects/yesmobile/yesmobile3.webp";
-import yesmobile4 from "../assets/images/projects/yesmobile/yesmobile4.webp";
+import yesmobilePreview from "../assets/images/projects/yesmobile/yesmobile1-frame.webp";
+import yesmobile2 from "../assets/images/projects/yesmobile/yesmobile2-frame.webp";
+import yesmobile3 from "../assets/images/projects/yesmobile/yesmobile3-frame.webp";
+import yesmobile4 from "../assets/images/projects/yesmobile/yesmobile4-frame.webp";
 import yesmobile5 from "../assets/images/projects/yesmobile/yesmobile5.webp";
 
 
 import sonoticPreview from "../assets/images/projects/sonotic/sonotic1.jpg";
-import sonotic1 from "../assets/images/projects/sonotic/sonotic1.jpg";
 import sonotic2 from "../assets/images/projects/sonotic/sonotic4.jpg";
 import sonotic3 from "../assets/images/projects/sonotic/sonotic3.webp";
 
@@ -101,8 +99,8 @@ export const awardProject: Project = {
         fr: "Conçu pour concourir au festival [IN]VISIBLE 2026 à Bruxelles (XR4Heritage) — notre équipe LionsGeek a remporté le Prix Coup de Cœur du Jury avec un avatar IA conversationnel 3D d’Ada Lovelace (Concours AVATARS — Héroïnes de la Science)."
     },
     detailedDesc: {
-        en: "This project was made to compete in the Concours AVATARS — Héroïnes de la Science at the [IN]VISIBLE Festival 2026 in Brussels (by XR4Heritage). With the LionsGeek team (Mehdi Forkani, Fatima Zahra Chourfi, Ayman Boujjar, Yahya Moussair), we shipped an interactive conversational 3D avatar of Ada Lovelace — Next.js + Three.js front end with a LiveKit real-time voice agent (speech-to-text, LLM replies, text-to-speech) and lip-sync. Ayman’s contribution focused on creating the 3D avatar and integrating Moroccan Darija into parts built by teammates. We won the Prix Coup de Cœur Jury. The gallery shows the team on stage holding the award certificate.",
-        fr: "Ce projet a été conçu pour concourir au Concours AVATARS — Héroïnes de la Science du festival [IN]VISIBLE 2026 à Bruxelles (par XR4Heritage). Avec l’équipe LionsGeek (Mehdi Forkani, Fatima Zahra Chourfi, Ayman Boujjar, Yahya Moussair), nous avons livré un avatar conversationnel 3D interactif d’Ada Lovelace — front Next.js + Three.js et agent vocal temps réel LiveKit (reconnaissance vocale, réponses LLM, synthèse vocale) avec lip-sync. La contribution d’Ayman s’est concentrée sur la création de l’avatar 3D et l’intégration de la darija marocaine aux parties construites par ses coéquipiers. Nous avons remporté le Prix Coup de Cœur Jury. La galerie montre l’équipe sur scène avec le diplôme."
+        en: "This project was made to compete in the Concours AVATARS — Héroïnes de la Science at the [IN]VISIBLE Festival 2026 in Brussels (by XR4Heritage). With the LionsGeek team (Mehdi Forkani, Fatima Zahra Chourfi, Ayman Boujjar, Yahya Moussair), we shipped an interactive conversational 3D avatar of Ada Lovelace — Next.js + Three.js front end with a LiveKit real-time voice agent (speech-to-text, LLM replies, text-to-speech) and lip-sync. My contribution focused on creating the 3D avatar and integrating Moroccan Darija into parts built by teammates. We won the Prix Coup de Cœur Jury. The gallery shows the team on stage holding the award certificate.",
+        fr: "Ce projet a été conçu pour concourir au Concours AVATARS — Héroïnes de la Science du festival [IN]VISIBLE 2026 à Bruxelles (par XR4Heritage). Avec l’équipe LionsGeek (Mehdi Forkani, Fatima Zahra Chourfi, Ayman Boujjar, Yahya Moussair), nous avons livré un avatar conversationnel 3D interactif d’Ada Lovelace — front Next.js + Three.js et agent vocal temps réel LiveKit (reconnaissance vocale, réponses LLM, synthèse vocale) avec lip-sync. Ma contribution s’est concentrée sur la création de l’avatar 3D et l’intégration de la darija marocaine aux parties construites par ses coéquipiers. Nous avons remporté le Prix Coup de Cœur Jury. La galerie montre l’équipe sur scène avec le diplôme."
     },
     techs: [
         { name: 'Next.js', color: 'bg-white text-black' },
@@ -608,7 +606,7 @@ export const proProjects: Project[] = [
             { en: "Mobile app for on-site project updates", fr: "Application mobile pour les mises à jour de projet sur site" },
             { en: "Enhanced client collaboration tools", fr: "Outils de collaboration client améliorés" }
         ],
-        additionalImages: [lions1, lions2, lions3]
+        additionalImages: [lions2, lions3]
     },
 
     {
@@ -651,12 +649,12 @@ export const proProjects: Project[] = [
             { name: 'Expo', color: 'bg-white' },
             { name: 'Laravel', color: 'bg-[#ff2d20] text-white' },
         ],
-        client: 'Casamemoire',
+        client: 'Casa Mémoire',
         clientWebsite: 'https://casamemoire.org',
         preview: casaPreview,
         timeline: {
             en: "6 months (June 2024 - December 2024)",
-            fr: "6 mois (Juin 2024 - December 2024)"
+            fr: "6 mois (Juin 2024 - Décembre 2024)"
         },
         challenges: [
             { en: "Cross-platform mobile development", fr: "Développement mobile multiplateforme" },
@@ -785,8 +783,8 @@ export const proProjects: Project[] = [
             fr: "Site pour Her Day For Her — une initiative de leadership de la Fondation Marocaine de l’Étudiant (FME) pour autonomiser les jeunes étudiantes marocaines via mentorat, soft skills et orientation professionnelle."
         },
         detailedDesc: {
-            en: "A leadership development program by the Fondation Marocaine de l’Étudiant (FME) for young Moroccan women — especially scholarship recipients — with MasterClasses, mentorship, and outreach events. This portfolio case documents the web presence delivered in the YES Africa / Jadara ecosystem; deeper feature-level contribution details need confirmation.",
-            fr: "Un programme de leadership de la Fondation Marocaine de l’Étudiant (FME) pour les jeunes femmes marocaines — notamment boursières — avec MasterClasses, mentorat et événements. Ce cas documente la présence web livrée dans l’écosystème YES Africa / Jadara ; le détail des contributions par fonctionnalité nécessite confirmation."
+            en: "A leadership development program by the Fondation Marocaine de l’Étudiant (FME) for young Moroccan women — especially scholarship recipients — with MasterClasses, mentorship, and outreach events. This portfolio case documents the web presence delivered in the YES Africa / Jadara ecosystem.",
+            fr: "Un programme de leadership de la Fondation Marocaine de l’Étudiant (FME) pour les jeunes femmes marocaines — notamment boursières — avec MasterClasses, mentorat et événements. Ce cas documente la présence web livrée dans l’écosystème YES Africa / Jadara."
         },
         techs: [
             { name: 'Inertia', color: 'bg-[#00d8ff]' },
@@ -908,8 +906,8 @@ export const proProjects: Project[] = [
         },
         authorship: "contributor",
         teamContext: {
-            en: "About experience records this as YES Mobile for Jadara Foundation participants during the summit. The previous “Personal project” timeline label was incorrect relative to that evidence.",
-            fr: "L’expérience About enregistre YES Mobile pour les participants Jadara pendant le summit. L’ancien libellé « Projet personnel » était incorrect par rapport à cette preuve."
+            en: "Built for Jadara Foundation participants during the YES Africa summit.",
+            fr: "Développée pour les participants de la Fondation Jadara pendant le summit YES Africa."
         },
         contributions: [
             {
@@ -1099,7 +1097,7 @@ export const proProjects: Project[] = [
         { en: "Product configurator tool for custom pipe specifications", fr: "Outil de configuration de produits pour des spécifications de tuyaux personnalisées" },
         { en: "Multi-language support (Arabic, French, English)", fr: "Support multilingue (Arabe, Français, Anglais)" }
     ],
-    additionalImages: [sonotic1, sonotic2, sonotic3]
+    additionalImages: [sonotic2, sonotic3]
     }
 
 ];

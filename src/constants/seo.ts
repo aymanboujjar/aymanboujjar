@@ -84,7 +84,7 @@ export function buildAboutPageJsonLd() {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         mainEntity: { "@id": PERSON_ID },
-        inLanguage: ["en", "fr"],
+        inLanguage: "en",
     };
 }
 
@@ -107,7 +107,7 @@ export function buildProjectsPageJsonLd(projects: Project[] = []) {
                 url: `${SITE_URL}/project/${project.name.replace(/\s+/g, "-")}`,
             })),
         },
-        inLanguage: ["en", "fr"],
+        inLanguage: "en",
     };
 }
 
@@ -242,7 +242,7 @@ export function buildContactPageJsonLd() {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         mainEntity: { "@id": PERSON_ID },
-        inLanguage: ["en", "fr"],
+        inLanguage: "en",
     };
 }
 
@@ -257,7 +257,7 @@ export function buildServicesPageJsonLd() {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         mainEntity: { "@id": PERSON_ID },
-        inLanguage: ["en", "fr"],
+        inLanguage: "en",
     };
 }
 
@@ -345,8 +345,8 @@ export function serviceLandingPageSeo(service: ServiceLandingLike): PageSeo {
 }
 
 /** Short role fragment for titles — uses text before an em/en dash when present */
-export function projectRoleTitleHint(project: Project): string | null {
-    const role = project.role?.en?.trim();
+export function projectRoleTitleHint(project: Project, language: "en" | "fr" = "en"): string | null {
+    const role = project.role?.[language]?.trim();
     if (!role) return null;
     const primary = role.split(/\s*[—–]\s*/)[0]?.trim() || role;
     if (primary.length <= 48) return primary;
@@ -456,7 +456,7 @@ export function buildProjectJsonLd(project: Project) {
 /** Meta description length: Google/SEO tools expect ~25–160 characters */
 const META_DESC_MAX = 160;
 
-function clipMetaDescription(text: string): string {
+export function clipMetaDescription(text: string): string {
     const cleaned = text.replace(/\s+/g, " ").trim();
     if (cleaned.length <= META_DESC_MAX) return cleaned;
     const cut = cleaned.slice(0, META_DESC_MAX - 1);
