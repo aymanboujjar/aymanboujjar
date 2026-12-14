@@ -31,7 +31,7 @@ export default function Contact() {
     const form=event.currentTarget
     const errors: Record<string, string> = {}
     for (const element of Array.from(form.elements)) {
-      if (!(element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) || element.name === 'company') continue
+      if (!(element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) || element.name === 'contact_trap') continue
       if (!element.validity.valid || (element.required && !element.value.trim())) {
         errors[element.name] = element.validity.typeMismatch ? 'email' : 'required'
       }
@@ -47,7 +47,7 @@ export default function Contact() {
     const data=new FormData(form)
     setFormState('submitting')
     setError(null)
-    const result=await submitContactForm({name:String(data.get('name')??''),email:String(data.get('email')??''),subject:String(data.get('subject')??''),message:String(data.get('message')??''),company:String(data.get('company')??''),service:String(data.get('service')??''),timeline:String(data.get('timeline')??''),budget:String(data.get('budget')??''),organization:String(data.get('organization')??'')})
+    const result=await submitContactForm({name:String(data.get('name')??''),email:String(data.get('email')??''),subject:String(data.get('subject')??''),message:String(data.get('message')??''),company:String(data.get('contact_trap')??''),service:String(data.get('service')??''),timeline:String(data.get('timeline')??''),budget:String(data.get('budget')??''),organization:String(data.get('organization')??'')})
     if(result.ok){setFormState('success');form.reset()}
     else{setFormState('error');setError(result.error)}
   }
@@ -60,7 +60,7 @@ export default function Contact() {
     <div className="contact-layout">
       <noscript><style>{'.studio-contact-form{display:none}'}</style><p className="contact-nojs">JavaScript is needed for the contact form. You can email <a href="mailto:boujjarr@gmail.com">boujjarr@gmail.com</a> instead.</p></noscript>
       <form className="studio-contact-form" method="post" action="/api/contact" noValidate onSubmit={onSubmit} aria-busy={busy} onChange={event => {const target=event.target; if ('name' in target && typeof target.name === 'string') setFieldErrors(current => {const next={...current}; delete next[target.name as string]; return next})}}>
-        <div className="form-honeypot" aria-hidden="true"><label htmlFor="company">Company</label><input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" /></div>
+        <div className="form-honeypot" aria-hidden="true"><label htmlFor="contact_trap">Leave this empty</label><input id="contact_trap" name="contact_trap" type="text" tabIndex={-1} autoComplete="off" /></div>
         <div className="contact-form-row">
           <div><label htmlFor="name"><TransText en="Your name" fr="Votre nom" /></label><input id="name" name="name" required autoComplete="name" maxLength={120} disabled={busy} {...validation('name')} />{fieldError('name')}</div>
           <div><label htmlFor="email"><TransText en="Email address" fr="Adresse e-mail" /></label><input id="email" name="email" type="email" required autoComplete="email" maxLength={254} disabled={busy} {...validation('email')} />{fieldError('email')}</div>

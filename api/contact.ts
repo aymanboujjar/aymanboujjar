@@ -1,4 +1,5 @@
 import { createHmac } from "node:crypto";
+import { Resolver } from "node:dns/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { isIP } from "node:net";
 
@@ -70,6 +71,26 @@ async function reserveContactAttempt(req: VercelRequest): Promise<number> {
         throw new Error("Invalid rate limiter response");
     }
     return result[1];
+}
+
+// Rejects only domains that certainly cannot receive mail. A slow or failing
+// lookup lets the message through, so a real enquiry is never lost to DNS.
+async function domainTakesMail(email: string): Promise<boolean> {
+    const domain = email.slice(email.lastIndexOf("@") + 1);
+    const resolver = new Resolver({ timeout: 2000, tries: 1 });
+    const missing = (error: unknown) => ["ENOTFOUND", "ENODATA"].includes((error as { code?: string }).code ?? "");
+    try {
+        const records = await resolver.resolveMx(domain);
+        return records.some(record => record.exchange && record.exchange !== ".");
+    } catch (error) {
+        if (!missing(error)) return true;
+        try {
+            await resolver.resolve4(domain);
+            return true;
+        } catch (second) {
+            return !missing(second);
+        }
+    }
 }
 
 function hasHeaderControls(value: string): boolean {
@@ -187,6 +208,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         console.error("[contact] Rate limiter unavailable");
         res.setHeader("Retry-After", "60");
         return res.status(503).json({ error: "The contact form is temporarily unavailable" });
+    }
+
+    if (!(await domainTakesMail(email))) {
+        return res.status(400).json({ error: "Please check your email address: its domain cannot receive mail." });
     }
 
     const text = [

@@ -5,7 +5,22 @@ import ts from 'typescript'
 
 const source = await readFile(new URL('../api/contact.ts', import.meta.url), 'utf8')
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } })
-const loadHandler = async (id = '') => (await import(`data:text/javascript;base64,${Buffer.from(outputText + `\n// ${id}`).toString('base64')}`)).default
+// DNS is faked: each test picks what the sender's domain answers.
+const dnsMock = `export class Resolver {
+  async resolveMx(domain) {
+    if (domain === 'nomail.test') return [{ exchange: '', priority: 0 }]
+    if (domain === 'missing.test' || domain === 'a-only.test') throw Object.assign(new Error('none'), { code: 'ENOTFOUND' })
+    if (domain === 'slow.test') throw Object.assign(new Error('slow'), { code: 'ETIMEOUT' })
+    return [{ exchange: 'mx.' + domain, priority: 10 }]
+  }
+  async resolve4(domain) {
+    if (domain === 'a-only.test') return ['203.0.113.1']
+    throw Object.assign(new Error('none'), { code: 'ENOTFOUND' })
+  }
+}`
+const code = outputText.replace(/(["'])node:dns\/promises\1/, JSON.stringify(`data:text/javascript;base64,${Buffer.from(dnsMock).toString('base64')}`))
+assert.notEqual(code, outputText)
+const loadHandler = async (id = '') => (await import(`data:text/javascript;base64,${Buffer.from(code + `\n// ${id}`).toString('base64')}`)).default
 const handler = await loadHandler()
 const valid = { name: 'Test visitor', email: 'visitor@example.com', subject: 'Project', message: 'Build a dashboard', company: '' }
 const envNames = ['RESEND_API_KEY', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'CONTACT_RATE_LIMIT_SECRET', 'CONTACT_RATE_LIMIT_NAMESPACE', 'VERCEL', 'VERCEL_ENV', 'CONTACT_FROM_EMAIL', 'CONTACT_TO_EMAIL']
@@ -72,6 +87,13 @@ test('contact release regression checks', async t => {
     for (const body of [null, [], 'bad', {}, { ...valid, email: 'bad' }, { ...valid, message: ' ' }, { ...valid, service: 'unknown' }, { ...valid, budget: 123 }, { ...valid, timeline: 'x'.repeat(201) }]) assert.equal((await request(body)).code, 400)
     assert.equal((await request({ ...valid, company: 'spam' })).code, 200)
     assert.equal(state.redis.length, 0); assert.equal(state.mail.length, 0)
+  })
+  await t.test('addresses on domains without mail are refused; a slow lookup is not', async () => {
+    const state = fixture()
+    for (const domain of ['nomail.test', 'missing.test']) assert.equal((await request({ ...valid, email: `bot@${domain}` })).code, 400)
+    assert.equal(state.mail.length, 0)
+    for (const domain of ['a-only.test', 'slow.test']) assert.equal((await request({ ...valid, email: `person@${domain}` })).code, 200)
+    assert.equal(state.mail.length, 2)
   })
   await t.test('CRLF, NUL and other controls rejected before trimming', async () => {
     const state = fixture()
